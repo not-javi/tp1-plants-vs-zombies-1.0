@@ -7,7 +7,7 @@ public class ErrorCommand extends Command {
 	
 	private final String message;
 
-	protected ErrorCommand(String message) {
+	public ErrorCommand(String message) {
 		this.message = message;
 	}
 

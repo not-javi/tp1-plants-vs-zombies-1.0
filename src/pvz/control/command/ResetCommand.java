@@ -11,7 +11,7 @@ public class ResetCommand extends Command {
 
 	private long seed;
 
-	protected ResetCommand() {
+	public ResetCommand() {
 		this.name = Messages.COMMAND_RESET_NAME;
 		this.shortcut = Messages.COMMAND_RESET_SHORTCUT;
 		this.details = Messages.COMMAND_RESET_DETAILS;

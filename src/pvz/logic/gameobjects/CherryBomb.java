@@ -4,8 +4,6 @@ import pvz.logic.GameWorld;
 import pvz.view.Messages;
 import utils.Position;
 import java.util.List;
-import java.util.Arrays;
-import java.util.ArrayList;
 import pvz.logic.actions.ExplosionAction;
 
 public class CherryBomb extends Plant {
@@ -21,8 +19,12 @@ public class CherryBomb extends Plant {
 	private int freqCount;
 
 	public CherryBomb(Position pos, GameWorld game) {
-		super(game, pos, MAX_LIFE);
+		super(game, pos, MAX_LIFE, COST, DAMAGE, Messages.CHERRY_BOMB_NAME);
 		freqCount = -1;
+	}
+	
+	public CherryBomb() {
+		this(null, null);
 	}
 
 	@Override
@@ -39,11 +41,6 @@ public class CherryBomb extends Plant {
 	}
 
 	@Override
-	public int getCost() {
-		return COST;
-	}
-
-	@Override
 	public String getDescription() {
 		return Messages.CHERRY_BOMB_DESCRIPTION.formatted(COST, DAMAGE, MAX_LIFE);
 	}
@@ -57,17 +54,7 @@ public class CherryBomb extends Plant {
 	}
 
 	@Override
-	public String getName() {
-		return Messages.CHERRY_BOMB_NAME;
-	}
-
-	@Override
 	public Plant copy(Position pos, GameWorld game) {
 		return new CherryBomb(pos, game);
-	}
-	
-	@Override
-	public int getDamage() {
-		return DAMAGE;
 	}
 }

@@ -1,8 +1,7 @@
 package test;
 
-import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
-
+import pvz.control.CommandGenerator;
 import pvz.control.command.*;
 import pvz.view.Messages;
 
@@ -15,7 +14,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class CommandParseTest extends CommandTestBase {
 
     private void assertParsesTo(Class<? extends Command> expected, String... words) {
-        assertInstanceOf(expected, Command.parse(words), String.join(" ", words));
+        assertInstanceOf(expected, CommandGenerator.parse(words), String.join(" ", words));
     }
 
     // ------------------------------------------------------------------ //

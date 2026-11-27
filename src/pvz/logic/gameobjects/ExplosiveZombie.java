@@ -19,7 +19,11 @@ public class ExplosiveZombie extends Zombie {
 
 
 	public ExplosiveZombie(Position pos, GameWorld game) {
-		super(game, pos, MAX_LIFE, WALK_FREQUENCY);
+		super(game, pos, MAX_LIFE, WALK_FREQUENCY, DAMAGE, Messages.EXPLOSIVE_ZOMBIE_NAME);
+	}
+	
+	public ExplosiveZombie() {
+		this(null, null);
 	}
 
 	@Override
@@ -34,18 +38,8 @@ public class ExplosiveZombie extends Zombie {
 	}
 
 	@Override
-	public String getName() {
-		return Messages.EXPLOSIVE_ZOMBIE_NAME;
-	}
-
-	@Override
 	public Zombie copy(Position pos, GameWorld game) {
 		return new ExplosiveZombie(pos, game);
-	}
-	
-	@Override 
-	public int getDamage() {
-		return DAMAGE;
 	}
 
 	@Override

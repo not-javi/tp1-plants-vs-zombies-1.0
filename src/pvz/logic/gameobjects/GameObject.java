@@ -9,11 +9,15 @@ public abstract class GameObject implements GameItem {
 	protected GameWorld game;
 	protected Position pos;
 	protected int life;
+	private final int damage;
+	private final String name;
 
-	public GameObject(GameWorld game, Position p, int life) {
+	public GameObject(GameWorld game, Position p, int life, int damage, String name) {
 		this.game = game;
 		this.pos = p;
 		this.life = life;
+		this.damage = damage;
+		this.name = name;
 	}
 
 	public boolean receivePlantAttack(int damage) {
@@ -59,20 +63,22 @@ public abstract class GameObject implements GameItem {
 	}
 
 	public int getDamage() {
-		return 0;
+		return damage;
+	}
+
+	public String getName() {
+		return name;
 	}
 
 	public int getEndurance() {
 		return life;
 	}
-	
+
 	public boolean isInColumn(int column) {
 		return this.pos.isInCol(column);
 	}
 
 	public abstract boolean canBeSpawnedAt(Position pos);
-
-	public abstract String getName();
 
 	public abstract String getSymbol();
 

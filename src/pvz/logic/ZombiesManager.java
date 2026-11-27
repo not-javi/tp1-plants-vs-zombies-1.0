@@ -4,6 +4,7 @@ import java.util.Random;
 import pvz.control.Level;
 import utils.Position;
 import pvz.logic.factories.ZombieFactory;
+import pvz.logic.gameobjects.Zombie;
 
 /**
  * Manages the full lifecycle of zombies for a game session.
@@ -49,20 +50,24 @@ public class ZombiesManager {
 	 * 
 	 * @return a random row.
 	 */
+
 	private int randomZombieRow() {
 		return rand.nextInt(Game.NUM_ROWS);
 	}
 
 	public boolean addZombie() {
-		if (shouldAddZombie() && getRemainingZombies() > 0) {
-			int row = randomZombieRow();
-			Position aux = new Position(row, Game.NUM_COLS);
-			if (game.isEmpty(aux)) {
-				if (game.addGameObject(ZombieFactory.spawnRandomZombie(game, aux, rand))) {
-					remainingZombies--;
-					zombiesAlive++;
-					return true;
-				}
+		int row = randomZombieRow();
+		return addZombie(row);
+	}
+
+	public boolean addZombie(int row) {
+		Position aux = new Position(row, Game.NUM_COLS);
+		Zombie zombie = ZombieFactory.spawnRandomZombie(game, aux, rand);
+		if (getRemainingZombies() > 0 && shouldAddZombie()) {
+			if (game.addGameObject(zombie)) {
+				remainingZombies--;
+				zombiesAlive++;
+				return true;
 			}
 		}
 		return false;

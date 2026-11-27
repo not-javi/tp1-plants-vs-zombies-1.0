@@ -13,7 +13,11 @@ public class BucketHeadZombie extends Zombie {
 	private static final int WALK_FREQUENCY = 4;
 
 	public BucketHeadZombie(Position pos, GameWorld game) {
-		super(game, pos, MAX_LIFE, WALK_FREQUENCY);
+		super(game, pos, MAX_LIFE, WALK_FREQUENCY, DAMAGE, Messages.BUCKET_HEAD_ZOMBIE_NAME);
+	}
+	
+	public BucketHeadZombie() {
+		this(null, null);
 	}
 
 	@Override
@@ -28,17 +32,7 @@ public class BucketHeadZombie extends Zombie {
 	}
 
 	@Override
-	public String getName() {
-		return Messages.BUCKET_HEAD_ZOMBIE_NAME;
-	}
-
-	@Override
 	public Zombie copy(Position pos, GameWorld game) {
 		return new BucketHeadZombie(pos, game);
-	}
-
-	@Override
-	public int getDamage() {
-		return DAMAGE;
 	}
 }

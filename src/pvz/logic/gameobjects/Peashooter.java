@@ -17,12 +17,14 @@ public class Peashooter extends Plant {
 	private int freqCount;
 
 	public Peashooter(Position pos, GameWorld game) {
-		super(game, pos, MAX_LIFE);
+		super(game, pos, MAX_LIFE, COST, DAMAGE, Messages.PEASHOOTER_NAME);
 		freqCount = 0;
 	}
 
-	// We set freqCount at -1 so peashooters cant shoot the instant they are planted
-
+	public Peashooter() {
+		this(null, null);
+	}
+	
 	@Override
 	public void update() {
 		if (!isAlive()) {
@@ -39,32 +41,17 @@ public class Peashooter extends Plant {
 	}
 
 	@Override
-	public int getCost() {
-		return COST;
-	}
-
-	@Override
 	public String getDescription() {
 		return Messages.PEASHOOTER_DESCRIPTION.formatted(COST, DAMAGE, MAX_LIFE);
 	}
 
 	@Override
 	public String getSymbol() {
-		return Messages.PEASHOOTER_SYMBOL; // "P"
-	}
-
-	@Override
-	public String getName() {
-		return Messages.PEASHOOTER_NAME;
+		return Messages.PEASHOOTER_SYMBOL; 
 	}
 
 	@Override
 	public Plant copy(Position pos, GameWorld game) {
 		return new Peashooter(pos, game);
-	}
-	
-	@Override 
-	public int getDamage() {
-		return DAMAGE;
 	}
 }

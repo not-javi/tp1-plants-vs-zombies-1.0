@@ -16,8 +16,8 @@ import utils.Position;
 
 public class ZombieFactory {
 
-	private static final List<Zombie> AVAILABLE_ZOMBIES = Arrays.asList(new CommonZombie(null, null),
-			new BucketHeadZombie(null, null), new SportyZombie(null, null), new ExplosiveZombie(null,null));
+	private static final List<Zombie> AVAILABLE_ZOMBIES = Arrays.asList(new CommonZombie(),
+			new BucketHeadZombie(), new SportyZombie(), new ExplosiveZombie());
 
 	public static Zombie spawnZombie(String zombieName, GameWorld game, Position position) {
 		for (Zombie zombie : AVAILABLE_ZOMBIES) {

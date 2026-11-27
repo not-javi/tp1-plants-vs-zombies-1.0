@@ -25,12 +25,24 @@ public class Game implements GameModel, GameStatus, GameWorld {
 	private int generatedCoins = 0;
 	private int caughtCoins = 0;
 
-	public static final int NUM_ROWS = 4;
-	public static final int NUM_COLS = 8;
 	public static final int INITIAL_COINS = 50;
 
 	public Game(long seed, Level level) {
 		reset(level, seed);
+	}
+	
+	public void update() {
+		executePendingActions();
+		zombiesManager.update();
+		sunsManager.update();
+		container.update();
+		boolean deadRemoved = true;
+		while (deadRemoved || arePendingActionsLeft()) {
+			deadRemoved = this.container.removeDead();
+			executePendingActions();
+		}
+		this.cycle++;
+		this.caughtSun = false;
 	}
 
 	public boolean addGameObject(GameObject item) {
@@ -81,27 +93,6 @@ public class Game implements GameModel, GameStatus, GameWorld {
 		return new Position(rand.nextInt(NUM_ROWS), rand.nextInt(NUM_COLS));
 	}
 
-	public String getPlantsList() {
-		StringBuilder sb = new StringBuilder();
-		for (Plant plant : PlantFactory.getAvailablePlants()) {
-			if (sb.length() > 0)
-				sb.append(System.lineSeparator());
-			sb.append(plant.getDescription());
-		}
-		return sb.toString();
-	}
-
-	@Override
-	public String getZombiesList() {
-		StringBuilder sb = new StringBuilder();
-		for (Zombie zombie : ZombieFactory.getAvailableZombies()) {
-			if (sb.length() > 0)
-				sb.append(System.lineSeparator());
-			sb.append(zombie.getDescription());
-		}
-		return sb.toString();
-	}
-
 	public void reset() {
 		reset(level, seed);
 	}
@@ -132,20 +123,6 @@ public class Game implements GameModel, GameStatus, GameWorld {
 
 	public void generateCoins(int coins) {
 		sunCoins += coins;
-	}
-
-	public void update() {
-		executePendingActions();
-		zombiesManager.update();
-		sunsManager.update();
-		container.update();
-		boolean deadRemoved = true;
-		while (deadRemoved || arePendingActionsLeft()) {
-			deadRemoved = this.container.removeDead();
-			executePendingActions();
-		}
-		this.cycle++;
-		this.caughtSun = false;
 	}
 
 	public String positionToString(Position pos) {

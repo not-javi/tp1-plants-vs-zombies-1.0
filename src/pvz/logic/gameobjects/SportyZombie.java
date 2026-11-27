@@ -13,9 +13,13 @@ public class SportyZombie extends Zombie {
 	private static final int WALK_FREQUENCY = 1;
 
 	public SportyZombie(Position pos, GameWorld game) {
-		super(game, pos, MAX_LIFE, WALK_FREQUENCY);
+		super(game, pos, MAX_LIFE, WALK_FREQUENCY, DAMAGE, Messages.SPORTY_ZOMBIE_NAME);
 	}
 
+	public SportyZombie() {
+		this(null, null);
+	}
+	
 	@Override
 	public String getDescription() {
 		return Messages.ZOMBIE_DESCRIPTION.formatted(getName(), WALK_FREQUENCY, DAMAGE,
@@ -28,17 +32,7 @@ public class SportyZombie extends Zombie {
 	}
 
 	@Override
-	public String getName() {
-		return Messages.SPORTY_ZOMBIE_NAME;
-	}
-
-	@Override
 	public Zombie copy(Position pos, GameWorld game) {
 		return new SportyZombie(pos, game);
-	}
-	
-	@Override 
-	public int getDamage() {
-		return DAMAGE;
 	}
 }

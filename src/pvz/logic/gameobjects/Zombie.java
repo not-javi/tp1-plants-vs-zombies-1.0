@@ -9,8 +9,8 @@ public abstract class Zombie extends GameObject {
 
 	private int speed;
 
-	public Zombie(GameWorld game, Position pos, int life, int speed) {
-		super(game, pos, life);
+	public Zombie(GameWorld game, Position pos, int life, int speed, int damage, String name) {
+		super(game, pos, life, damage, name);
 		this.speed = speed;
 	}
 
@@ -28,15 +28,18 @@ public abstract class Zombie extends GameObject {
 		if (!isAlive())
 			return;
 		Position next = pos.left();
-		if (!game.isEmpty(next)) {
-			game.zombieAttack(next, this.getDamage());
-			freqCount = 0;
-			return;
-		}
-		freqCount++;
-		if (freqCount >= speed) {
-			freqCount = 0;
-			pos = next;
+		if (game.isEmpty(next)) {
+			freqCount++;
+			if (freqCount >= speed) {	
+				freqCount = 0;
+				pos = next;
+				game.zombieAttack(pos.left(), this.getDamage());
+			}
+		} else {
+			if (game.zombieAttack(next, this.getDamage()))
+				freqCount = 0;
+			else if (freqCount < speed)
+				freqCount++;
 		}
 	}
 

@@ -1,7 +1,6 @@
 package pvz.logic.actions;
 
 import utils.Position;
-import pvz.logic.gameobjects.GameItem;
 import java.util.List;
 import pvz.logic.GameWorld;
 

@@ -13,7 +13,11 @@ public class CommonZombie extends Zombie {
 	private static final int WALK_FREQUENCY = 2;
 
 	public CommonZombie(Position pos, GameWorld game) {
-		super(game, pos, MAX_LIFE, WALK_FREQUENCY);
+		super(game, pos, MAX_LIFE, WALK_FREQUENCY, DAMAGE, Messages.ZOMBIE_NAME);
+	}
+	
+	public CommonZombie() {
+		this(null, null);
 	}
 
 	@Override
@@ -27,17 +31,7 @@ public class CommonZombie extends Zombie {
 	}
 
 	@Override
-	public String getName() {
-		return Messages.ZOMBIE_NAME;
-	}
-
-	@Override
 	public Zombie copy(Position pos, GameWorld game) {
 		return new CommonZombie(pos, game);
-	}
-
-	@Override
-	public int getDamage() {
-		return DAMAGE;
 	}
 }

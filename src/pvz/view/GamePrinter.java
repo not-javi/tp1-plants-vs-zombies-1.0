@@ -16,13 +16,13 @@ import java.util.Scanner;
 /**
  * View component of the game (the V in MVC).
  *
- * <p>
+ *
  * Renders the current game state as a formatted string: a status header (cycle
  * count, sun coins, remaining zombies) followed by the ASCII board grid. Also
  * produces the end-of-game message distinguishing player win, player quit, and
  * zombie win outcomes.
  *
- * <p>
+ *
  * This class is read-only with respect to {@link Game}: it queries game state
  * through the public API and never modifies it. All string literals and format
  * templates are sourced from {@link Messages}.
@@ -47,7 +47,14 @@ public class GamePrinter implements GameView {
 
 	private static final String ROW_BORDER = SPACE + repeat(CELL_BORDER + SPACE, Game.NUM_COLS);
 
-	private static final String INDENTED_ROW_BORDER = String.format("%n%s%s%n", MARGIN, ROW_BORDER);
+	/**
+	 * Whether the column just outside the board (where zombies wait to enter,
+	 * possibly several in the same cell) is drawn as an extra cell on the right.
+	 * Set it to false to get the output the reference solution
+	 * prints (only the 8 board columns), which is what the P2CompleteTest
+	 * expects.
+	 */
+	private static final boolean SHOW_OUTSIDE_COLUMN = false;
 
 	private GameStatus game;
 	private Scanner scanner;
@@ -83,23 +90,54 @@ public class GamePrinter implements GameView {
 		// Game Status
 		str.append(getInfo());
 
+		// The outside cell is as wide as its fullest row (several zombies can share it)
+		int outsideWidth = SHOW_OUTSIDE_COLUMN ? outsideCellWidth() : 0;
+		String rowBorder = indentedRowBorder(0);
+
 		// Paint game board
-		str.append(INDENTED_ROW_BORDER);
+		str.append(rowBorder);
 
 		for (int row = 0; row < GameWorld.NUM_ROWS; row++) {
 			str.append(MARGIN).append(VERTICAL_DELIMITER);
-			for (int col = 0; col <= GameWorld.NUM_COLS; col++) {
-				if (col < GameWorld.NUM_COLS)
-					str.append(StringUtils.centre(game.positionToString(new Position(row, col)), CELL_SIZE))
-							.append(VERTICAL_DELIMITER);
-				else
-					str.append(VERTICAL_DELIMITER)
-							.append(StringUtils.centre(game.positionToString(new Position(row, col)), CELL_SIZE));
+			for (int col = 0; col < GameWorld.NUM_COLS; col++) {
+				String cellContent = game.positionToString(new Position(row, col));
+				str.append(StringUtils.centre(cellContent, CELL_SIZE)).append(VERTICAL_DELIMITER);
 			}
-			str.append(INDENTED_ROW_BORDER);
+			if (SHOW_OUTSIDE_COLUMN) {
+				String outside = game.positionToString(new Position(row, GameWorld.NUM_COLS));
+				if (!outside.isEmpty()) {
+					str.append(StringUtils.centre(outside, outsideWidth));
+				}
+			}
+			str.append(rowBorder);
 		}
 
 		System.out.println(str);
+	}
+
+	/**
+	 * @return the width of the cell drawn for the column outside the board: the
+	 *         normal cell size, or more if some row holds more text than fits.
+	 */
+	private int outsideCellWidth() {
+		int width = CELL_SIZE;
+		for (int row = 0; row < GameWorld.NUM_ROWS; row++) {
+			String content = game.positionToString(new Position(row, GameWorld.NUM_COLS));
+			width = Math.max(width, content.length());
+		}
+		return width;
+	}
+
+	/**
+	 * Horizontal line between rows, with an extra segment for the outside cell
+	 * when <code>outsideWidth</code> is greater than 0.
+	 */
+	private static String indentedRowBorder(int outsideWidth) {
+		String border = ROW_BORDER;
+		if (outsideWidth > 0) {
+			border += repeat(CELL_BORDER_CHAR, outsideWidth) + SPACE;
+		}
+		return String.format("%n%s%s%n", MARGIN, border);
 	}
 
 	/**

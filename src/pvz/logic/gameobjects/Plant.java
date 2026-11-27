@@ -4,9 +4,12 @@ import pvz.logic.GameWorld;
 import utils.Position;
 
 public abstract class Plant extends GameObject {
+	
+	private int cost;
 
-	public Plant(GameWorld game, Position p, int life) {
-		super(game, p, life);
+	public Plant(GameWorld game, Position p, int life, int cost, int damage, String name ) {
+		super(game, p, life, damage, name);
+		this.cost = cost;
 	}
 
 	@Override
@@ -18,7 +21,9 @@ public abstract class Plant extends GameObject {
 		return false;
 	}
 
-	public abstract int getCost();
+	public int getCost() {
+		return this.cost;
+	}
 
 	@Override
 	public boolean canBeSpawnedAt(Position pos) {

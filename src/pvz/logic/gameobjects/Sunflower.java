@@ -11,14 +11,20 @@ public class Sunflower extends Plant {
 	public static final int MAX_LIFE = 1;
 
 	public static final int COST = 20;
+	
+	private static final int DAMAGE = 0;
 
 	private int freqCount;
 
 	public Sunflower(Position pos, GameWorld game) {
-		super(game, pos, MAX_LIFE);
+		super(game, pos, MAX_LIFE, COST, DAMAGE, Messages.SUNFLOWER_NAME);
 		freqCount = -1;
 	}
 
+	public Sunflower() {
+		this(null, null);
+	}
+	
 	@Override
 	public void update() {
 		if (!isAlive()) {
@@ -32,13 +38,8 @@ public class Sunflower extends Plant {
 	}
 
 	@Override
-	public int getCost() {
-		return COST;
-	}
-
-	@Override
 	public String getDescription() {
-		return Messages.SUNFLOWER_DESCRIPTION.formatted(COST, 0, MAX_LIFE);
+		return Messages.SUNFLOWER_DESCRIPTION.formatted(COST, DAMAGE, MAX_LIFE);
 	}
 
 	@Override
@@ -47,17 +48,7 @@ public class Sunflower extends Plant {
 	}
 
 	@Override
-	public String getName() {
-		return Messages.SUNFLOWER_NAME;
-	}
-
-	@Override
 	public Plant copy(Position pos, GameWorld game) {
 		return new Sunflower(pos, game);
-	}
-	
-	@Override 
-	public int getDamage() {
-		return 0;
 	}
 }

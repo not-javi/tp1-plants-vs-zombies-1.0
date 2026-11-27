@@ -12,10 +12,6 @@ public interface GameModel {
 
 	void quit();
 
-	String getPlantsList();
-
-	String getZombiesList();
-
 	boolean addGameObject(String name, Position pos);
 
 	boolean addGameObjectForFree(String name, Position pos);

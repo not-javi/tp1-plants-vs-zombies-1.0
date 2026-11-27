@@ -6,7 +6,7 @@ import pvz.view.Messages;
 
 public class ExitCommand extends Command{
 	
-	protected ExitCommand() {
+	public ExitCommand() {
 		this.name = Messages.COMMAND_EXIT_NAME;
 		this.shortcut = Messages.COMMAND_EXIT_SHORTCUT;
 		this.details = Messages.COMMAND_EXIT_DETAILS;

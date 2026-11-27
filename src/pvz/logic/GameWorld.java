@@ -1,7 +1,6 @@
 package pvz.logic;
 import utils.Position;
 import pvz.logic.actions.GameAction;
-import pvz.logic.gameobjects.GameItem;
 import pvz.logic.gameobjects.GameObject;
 
 public interface GameWorld {

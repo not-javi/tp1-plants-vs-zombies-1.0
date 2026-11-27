@@ -5,7 +5,6 @@ import pvz.logic.GameStatus;
 import pvz.view.GamePrinter;
 import pvz.view.GameView;
 import pvz.logic.Game;
-import pvz.view.Messages;
 import pvz.control.command.Command;
 
 /**
@@ -41,7 +40,7 @@ public class Controller {
 		view.showGame();
 		while (!gameStatus.hasGameFinished() && !gameStatus.playerQuits()) {
 			String words[] = view.getPrompt();
-			Command command = Command.parse(words);
+			Command command = CommandGenerator.parse(words);
 			command.execute(gameModel, view);
 		}
 		view.showEndMessage();

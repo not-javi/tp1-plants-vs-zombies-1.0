@@ -10,8 +10,14 @@ public class Sun extends GameObject {
 	
 	private static final int SUN_GEN = 10;
 	
+	private static final int DAMAGE = 0;
+	
 	public Sun(Position p, GameWorld game) {
-		super(game,p,MAX_LIFE);
+		super(game,p,MAX_LIFE, DAMAGE, Messages.SUN_DESCRIPTION);
+	}
+	
+	public Sun () {
+		this(null, null);
 	}
 
 	public void update() {
@@ -24,10 +30,6 @@ public class Sun extends GameObject {
 
 	public String getDescription() {
 		return Messages.SUN_DESCRIPTION;
-	}
-
-	public String getName() {
-		return getDescription();
 	}
 	
 	public String getSymbol() {
@@ -47,11 +49,6 @@ public class Sun extends GameObject {
 			return true;
 		}
 		return false;
-	}
-	
-	@Override 
-	public int getDamage() {
-		return 0;
 	}
 	
 	@Override

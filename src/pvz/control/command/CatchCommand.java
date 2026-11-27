@@ -16,7 +16,7 @@ public class CatchCommand extends Command {
 		this.help = Messages.COMMAND_CATCH_HELP;
 	}
 
-	protected CatchCommand(Position pos) {
+	public CatchCommand(Position pos) {
 		this();
 		this.pos = pos;
 	}
@@ -39,8 +39,7 @@ public class CatchCommand extends Command {
 	public void execute(GameModel game, GameView view) {
 		if (!game.isInsideBoard(pos)) {
 			view.showError(Messages.INVALID_POSITION);
-		} else if (game.isSunAlreadyCaught()) {
-			view.showError(Messages.ALREADY_CAUGHT_SUN);
+		
 		} else if (!game.catchObject(pos)) {
 			view.showError(Messages.NO_CATCHABLE_IN_POSITION.formatted(pos.column(), pos.row()));
 		} else {
