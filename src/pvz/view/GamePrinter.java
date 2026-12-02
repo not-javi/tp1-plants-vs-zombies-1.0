@@ -5,7 +5,6 @@ import static pvz.view.Messages.debug;
 import static pvz.view.Messages.error;
 import static utils.StringUtils.*;
 
-import pvz.logic.Game;
 import pvz.logic.GameWorld;
 import pvz.logic.GameStatus;
 import utils.Position;
@@ -45,16 +44,22 @@ public class GamePrinter implements GameView {
 
 	private static final String CELL_BORDER = repeat(CELL_BORDER_CHAR, CELL_SIZE);
 
-	private static final String ROW_BORDER = SPACE + repeat(CELL_BORDER + SPACE, Game.NUM_COLS);
+	private static final String ROW_BORDER = SPACE + repeat(CELL_BORDER + SPACE, GameWorld.NUM_COLS);
 
 	/**
 	 * Whether the column just outside the board (where zombies wait to enter,
 	 * possibly several in the same cell) is drawn as an extra cell on the right.
-	 * Set it to false to get the output the reference solution
-	 * prints (only the 8 board columns), which is what the P2CompleteTest
-	 * expects.
+	 * Set it to false to get the output the reference solution prints (only the 8
+	 * board columns), which is what the P2CompleteTest expects.
 	 */
-	private static final boolean SHOW_OUTSIDE_COLUMN = false;
+	
+	private static final boolean SHOW_OUTSIDE_COLUMN = true;
+
+	/**
+	 * 
+	 * 
+	 * 
+	*/
 
 	private GameStatus game;
 	private Scanner scanner;
@@ -77,6 +82,7 @@ public class GamePrinter implements GameView {
 		buffer.append(String.format(Messages.REMAINING_ZOMBIES, game.getRemainingZombies()));
 		buffer.append(String.format(Messages.GENERATED_SUNS, game.getGeneratedCoins()));
 		buffer.append(String.format(Messages.CAUGHT_SUNS, game.getCaughtCoins()));
+		buffer.append(String.format(Messages.POINTS, game.getPoints()));
 		return buffer.toString();
 	}
 
@@ -129,8 +135,8 @@ public class GamePrinter implements GameView {
 	}
 
 	/**
-	 * Horizontal line between rows, with an extra segment for the outside cell
-	 * when <code>outsideWidth</code> is greater than 0.
+	 * Horizontal line between rows, with an extra segment for the outside cell when
+	 * <code>outsideWidth</code> is greater than 0.
 	 */
 	private static String indentedRowBorder(int outsideWidth) {
 		String border = ROW_BORDER;

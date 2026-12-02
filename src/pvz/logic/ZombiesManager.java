@@ -52,7 +52,7 @@ public class ZombiesManager {
 	 */
 
 	private int randomZombieRow() {
-		return rand.nextInt(Game.NUM_ROWS);
+		return rand.nextInt(GameWorld.NUM_ROWS);
 	}
 
 	public boolean addZombie() {
@@ -61,12 +61,14 @@ public class ZombiesManager {
 	}
 
 	public boolean addZombie(int row) {
-		Position aux = new Position(row, Game.NUM_COLS);
+		Position aux = new Position(row, GameWorld.NUM_COLS);
+		// The zombie is created before checking if it has to spawn on purpose, spawnRandomZombie uses rand
+		// and changing the order would change the whole game for the same seed
 		Zombie zombie = ZombieFactory.spawnRandomZombie(game, aux, rand);
 		if (getRemainingZombies() > 0 && shouldAddZombie()) {
 			if (game.addGameObject(zombie)) {
 				remainingZombies--;
-				zombiesAlive++;
+				zombieAdded();
 				return true;
 			}
 		}

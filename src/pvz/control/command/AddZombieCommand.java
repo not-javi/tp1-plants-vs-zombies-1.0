@@ -1,5 +1,6 @@
 package pvz.control.command;
 
+import pvz.control.exception.CommandExecuteException;
 import pvz.logic.GameModel;
 import pvz.logic.factories.ZombieFactory;
 import pvz.view.Messages;
@@ -22,18 +23,7 @@ public class AddZombieCommand extends AddCommand {
 	}
 
 	@Override
-	protected boolean isValidObject() {
-		return ZombieFactory.spawnZombie(objectName, null, pos) != null;
+	protected boolean addObject(GameModel game) throws CommandExecuteException {
+		return game.addZombie(objectName, pos);
 	}
-
-	@Override
-	protected boolean addObject(GameModel game) {
-		return game.addGameObject(objectName, pos);
-	}
-
-	@Override
-	protected String addErrorMessage() {
-		return Messages.INVALID_POSITION;
-	}
-
 }

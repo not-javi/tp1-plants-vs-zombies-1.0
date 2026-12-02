@@ -4,6 +4,7 @@ import pvz.logic.GameModel;
 import pvz.view.GameView;
 import pvz.view.Messages;
 import pvz.control.Level;
+import pvz.control.exception.CommandParseException;
 
 public class ResetCommand extends Command {
 
@@ -35,20 +36,20 @@ public class ResetCommand extends Command {
 	}
 
 	@Override
-	public Command create(String[] words) {
+	public Command create(String[] words) throws CommandParseException {
 		if (words.length == 1)
 			return this;
 		if (words.length == 3) {
 			Level level = Level.valueOfIgnoreCase(words[1]);
 			if (level == null)
-				return new ErrorCommand(Messages.INVALID_COMMAND);
+				throw new CommandParseException(Messages.INVALID_LEVEL);
 			try {
 				return new ResetCommand(level, Long.parseLong(words[2]));
 			} catch (NumberFormatException nfe) {
-				return new ErrorCommand(Messages.INVALID_COMMAND);
+				throw new CommandParseException (Messages.INVALID_SEED, nfe);
 			}
 		}
-		return new ErrorCommand(Messages.COMMAND_INCORRECT_PARAMETER_NUMBER);
+		throw new CommandParseException(Messages.COMMAND_INCORRECT_PARAMETER_NUMBER);
 	}
 
 }

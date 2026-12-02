@@ -21,11 +21,7 @@ public class Sun extends GameObject {
 	}
 
 	public void update() {
-		life -=1;
-	}
-
-	public String getIcon() {
-	    return Messages.GAME_OBJECT_ICON.formatted(this.getSymbol(), this.life);
+		takeDamage(1);
 	}
 
 	public String getDescription() {

@@ -27,6 +27,10 @@ public abstract class GameObject implements GameItem {
 	public boolean receiveZombieAttack(int damage) {
 		return false;
 	}
+	
+	public boolean receiveExplosionAttack(int damage) {
+		return false;
+	}
 
 	public boolean isInPosition(Position other) {
 		return this.pos.equals(other);

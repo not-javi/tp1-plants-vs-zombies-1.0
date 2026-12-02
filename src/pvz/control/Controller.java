@@ -6,6 +6,8 @@ import pvz.view.GamePrinter;
 import pvz.view.GameView;
 import pvz.logic.Game;
 import pvz.control.command.Command;
+import pvz.control.exception.GameException;
+import pvz.control.exception.RecordException;
 
 /**
  * Input/output coordinator of the game (the C in MVC).
@@ -40,8 +42,17 @@ public class Controller {
 		view.showGame();
 		while (!gameStatus.hasGameFinished() && !gameStatus.playerQuits()) {
 			String words[] = view.getPrompt();
+			try {
 			Command command = CommandGenerator.parse(words);
 			command.execute(gameModel, view);
+			} catch (GameException e) {
+				view.showError(e.getMessage());
+			}
+		}
+		try {
+			gameModel.saveRecord();
+		} catch (RecordException e) {
+			view.showError(e.getMessage());
 		}
 		view.showEndMessage();
 	}

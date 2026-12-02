@@ -21,12 +21,6 @@ public class BucketHeadZombie extends Zombie {
 	}
 
 	@Override
-	public String getDescription() {
-		return Messages.ZOMBIE_DESCRIPTION.formatted(getName(), WALK_FREQUENCY, DAMAGE,
-				MAX_LIFE);
-	}
-
-	@Override
 	public String getSymbol() {
 		return Messages.BUCKET_HEAD_ZOMBIE_SYMBOL;
 	}

@@ -2,40 +2,35 @@ package pvz.logic.actions;
 
 import utils.Position;
 import java.util.List;
+import pvz.logic.Attacker;
 import pvz.logic.GameWorld;
 
 public class ExplosionAction implements GameAction {
 
-	private int damage;
+	private final int damage;
 
-	private List<Position> positions;
+	private final List<Position> positions;
 
-	private boolean isPlant;
+	private final Attacker attacker;
 
-	public ExplosionAction(int damage, boolean isPlant, List<Position> positions) {
+	public ExplosionAction(int damage, Attacker attacker, List<Position> positions) {
 		this.damage = damage;
 		this.positions = positions;
-		this.isPlant = isPlant;
+		this.attacker = attacker;
 	}
 
 	public static ExplosionAction plantExplosion(int damage, List<Position> positions) {
-		return new ExplosionAction(damage, true, positions);
+		return new ExplosionAction(damage, Attacker.EXPLOSION, positions);
 	}
 
 	public static ExplosionAction zombieExplosion(int damage, List<Position> positions) {
-		return new ExplosionAction(damage, false, positions);
+		return new ExplosionAction(damage, Attacker.ZOMBIE, positions);
 	}
 
+	@Override
 	public void execute(GameWorld game) {
-		if (isPlant) {
-			for (Position pos : positions) {
-				game.plantAttack(pos, damage);
-			}
-		} else {
-			for (Position pos : positions) {
-				game.zombieAttack(pos, damage);
-			}
+		for (Position pos : positions) {
+			attacker.attack(game, pos, damage);
 		}
 	}
-
 }

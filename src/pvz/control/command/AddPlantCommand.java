@@ -1,5 +1,6 @@
 package pvz.control.command;
 
+import pvz.control.exception.CommandExecuteException;
 import pvz.logic.GameModel;
 import pvz.view.Messages;
 import pvz.logic.factories.PlantFactory;
@@ -27,17 +28,7 @@ public class AddPlantCommand extends AddCommand {
 	}
 
 	@Override
-	protected boolean isValidObject() {
-		return PlantFactory.spawnPlant(objectName, null, pos) != null;
-	}
-
-	@Override
-	protected boolean addObject(GameModel game) {
-		return game.addGameObject(objectName, pos);
-	}
-
-	@Override
-	protected String addErrorMessage() {
-		return Messages.NOT_ENOUGH_COINS;
+	protected boolean addObject(GameModel game) throws CommandExecuteException {
+		return game.addPlant(objectName, pos);
 	}
 }

@@ -12,4 +12,5 @@ public interface GameStatus {
 	boolean hasGameFinished();
 	int getCaughtCoins();
 	int getGeneratedCoins();
+	int getPoints();
 }

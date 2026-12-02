@@ -1,5 +1,6 @@
 package pvz.control.command;
 
+import pvz.control.exception.CommandExecuteException;
 import pvz.logic.GameModel;
 import pvz.view.Messages;
 import utils.Position;
@@ -21,12 +22,7 @@ public class AddPlantCheatCommand extends AddPlantCommand {
 	}
 
 	@Override
-	protected boolean addObject(GameModel game) {
-		return game.addGameObjectForFree(objectName, pos);
-	}
-
-	@Override
-	protected String addErrorMessage() {
-		return Messages.INVALID_POSITION;
+	protected boolean addObject(GameModel game) throws CommandExecuteException {
+		return game.addPlantForFree(objectName, pos);
 	}
 }

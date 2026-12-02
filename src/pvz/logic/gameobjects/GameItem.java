@@ -6,4 +6,5 @@ public interface GameItem {
 	
 	boolean receiveZombieAttack(int damage);
 
+	boolean receiveExplosionAttack(int damage);
 }

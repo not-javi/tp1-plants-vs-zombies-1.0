@@ -1,5 +1,7 @@
 package pvz.control.command;
 
+import pvz.control.exception.CommandExecuteException;
+import pvz.control.exception.CommandParseException;
 import pvz.logic.GameModel;
 import pvz.view.GameView;
 import pvz.view.Messages;
@@ -15,28 +17,27 @@ public abstract class Command {
 		return (com.equalsIgnoreCase(name) || com.equalsIgnoreCase(shortcut));
 	}
 
-	public Command create(String[] words) {
+	public Command create(String[] words) throws CommandParseException {
 		if (words.length == 1) {
 			return this;
 		}
-		return new ErrorCommand(Messages.COMMAND_INCORRECT_PARAMETER_NUMBER);
+		throw new CommandParseException(Messages.COMMAND_INCORRECT_PARAMETER_NUMBER);
 	}
 
-	protected static Command checkWords(String[] words, int expected) {
+	protected static void checkWords(String[] words, int expected) throws CommandParseException {
 		if (words.length < expected)
-			return new ErrorCommand(Messages.COMMAND_PARAMETERS_MISSING);
+			throw new CommandParseException(Messages.COMMAND_PARAMETERS_MISSING);
 		if (words.length > expected)
-			return new ErrorCommand(Messages.INVALID_COMMAND);
-		return null;
+			throw new CommandParseException(Messages.INVALID_COMMAND);
 	}
 
-	public abstract void execute(GameModel game, GameView view);
+	public abstract void execute(GameModel game, GameView view) throws CommandExecuteException;
 
-	protected String getName() {
+	public String getName() {
 		return name;
 	}
 
-	protected String getShortcut() {
+	public String getShortcut() {
 		return shortcut;
 	}
 

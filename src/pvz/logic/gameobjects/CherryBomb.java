@@ -15,6 +15,8 @@ public class CherryBomb extends Plant {
 	public static final int DAMAGE = 10;
 
 	public static final int COST = 50;
+	
+	public static final int RADIUS = 1;
 
 	private int freqCount;
 
@@ -34,15 +36,15 @@ public class CherryBomb extends Plant {
 		}
 		freqCount++;
 		if (freqCount >= FREQUENCY) {
-			List<Position> positions = this.pos.areaRad1();
+			List<Position> positions = this.pos.squareArea(RADIUS);
 			game.pushAction(ExplosionAction.plantExplosion(DAMAGE, positions));
 			this.takeDamage(this.life);
 		}
 	}
-
+	
 	@Override
-	public String getDescription() {
-		return Messages.CHERRY_BOMB_DESCRIPTION.formatted(COST, DAMAGE, MAX_LIFE);
+	public String getNameShortcut() {
+		return Messages.CHERRY_BOMB_NAME_SHORTCUT;
 	}
 
 	@Override

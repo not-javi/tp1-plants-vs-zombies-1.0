@@ -1,5 +1,7 @@
 package pvz.control.command;
 
+import pvz.control.exception.CommandExecuteException;
+import pvz.control.exception.CommandParseException;
 import pvz.logic.GameModel;
 import pvz.view.GameView;
 import pvz.view.Messages;
@@ -8,7 +10,7 @@ import utils.Position;
 public abstract class AddCommand extends Command {
 
 	protected Position pos;
-	
+
 	protected String objectName;
 
 	protected AddCommand(String name, String shortcut, String details, String help, String objectName, Position pos) {
@@ -22,37 +24,24 @@ public abstract class AddCommand extends Command {
 
 	protected abstract AddCommand createCommand(String objectName, Position pos);
 
-	protected abstract boolean isValidObject();
-
-	protected abstract boolean addObject(GameModel game);
-
-	protected abstract String addErrorMessage();
+	protected abstract boolean addObject(GameModel game) throws CommandExecuteException;
 
 	@Override
-	public Command create(String[] words) {
-		Command error = checkWords(words, 4);
-		if (error != null)
-			return error;
+	public Command create(String[] words) throws CommandParseException {
+		checkWords(words, 4);
 		try {
 			int col = Integer.parseInt(words[2]);
 			int row = Integer.parseInt(words[3]);
 			return createCommand(words[1], new Position(row, col));
 		} catch (NumberFormatException nfe) {
-			return new ErrorCommand(Messages.INVALID_COMMAND);
+			throw new CommandParseException(Messages.INVALID_POSITION, nfe);
 		}
 	}
 
 	@Override
-	public void execute(GameModel game, GameView view) {
-		if (!game.isValidPosition(pos)) {
-			view.showError(Messages.INVALID_POSITION);
-		} else if (!isValidObject()) {
-			view.showError(Messages.INVALID_GAME_OBJECT);
-		} else if (!addObject(game)) {
-			view.showError(addErrorMessage());
-		} else {
-			game.update();
-			view.showGame();
-		}
+	public void execute(GameModel game, GameView view) throws CommandExecuteException {
+		addObject(game);
+		game.update();
+		view.showGame();
 	}
 }

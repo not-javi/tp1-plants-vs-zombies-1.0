@@ -38,13 +38,13 @@ public class Sunflower extends Plant {
 	}
 
 	@Override
-	public String getDescription() {
-		return Messages.SUNFLOWER_DESCRIPTION.formatted(COST, DAMAGE, MAX_LIFE);
-	}
-
-	@Override
 	public String getSymbol() {
 	    return Messages.SUNFLOWER_SYMBOL;
+	}
+	
+	@Override
+	public String getNameShortcut() {
+		return Messages.SUNFLOWER_NAME_AND_SHORTCUT;
 	}
 
 	@Override

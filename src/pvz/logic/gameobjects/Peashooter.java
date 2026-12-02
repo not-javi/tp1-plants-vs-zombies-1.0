@@ -41,8 +41,8 @@ public class Peashooter extends Plant {
 	}
 
 	@Override
-	public String getDescription() {
-		return Messages.PEASHOOTER_DESCRIPTION.formatted(COST, DAMAGE, MAX_LIFE);
+	public String getNameShortcut() {
+		return Messages.PEASHOOTER_NAME_AND_SHORTCUT;
 	}
 
 	@Override

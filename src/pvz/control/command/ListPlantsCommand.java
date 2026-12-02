@@ -21,10 +21,10 @@ public class ListPlantsCommand extends Command {
 	}
 
 	private String getPlantsList() {
-	    StringBuilder sb = new StringBuilder();
-	    for (Plant plant : PlantFactory.getAvailablePlants()) {
-	        sb.append(plant.getDescription()).append(System.lineSeparator());
-	    }
-	    return sb.toString();
+		StringBuilder sb = new StringBuilder();
+		for (Plant plant : PlantFactory.getAvailablePlants()) {
+			sb.append(plant.getDescription()).append(System.lineSeparator());
+		}
+		return sb.toString();
 	}
 }

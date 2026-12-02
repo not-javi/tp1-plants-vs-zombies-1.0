@@ -17,6 +17,7 @@ public class ExplosiveZombie extends Zombie {
 
 	private static final int WALK_FREQUENCY = 2;
 
+	private static final int RADIUS = 1;
 
 	public ExplosiveZombie(Position pos, GameWorld game) {
 		super(game, pos, MAX_LIFE, WALK_FREQUENCY, DAMAGE, Messages.EXPLOSIVE_ZOMBIE_NAME);
@@ -24,12 +25,6 @@ public class ExplosiveZombie extends Zombie {
 	
 	public ExplosiveZombie() {
 		this(null, null);
-	}
-
-	@Override
-	public String getDescription() {
-		return Messages.ZOMBIE_DESCRIPTION.formatted(getName(), WALK_FREQUENCY, DAMAGE,
-				MAX_LIFE);
 	}
 
 	@Override
@@ -45,7 +40,7 @@ public class ExplosiveZombie extends Zombie {
 	@Override
 	public void onExit() {
 		super.onExit();
-		List<Position> positions = this.pos.areaRad1();
+		List<Position> positions = this.pos.squareArea(RADIUS);
 		game.pushAction(ExplosionAction.zombieExplosion(EXPLOSIVE_DAMAGE, positions));
 	}
 }

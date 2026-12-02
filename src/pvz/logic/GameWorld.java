@@ -20,4 +20,6 @@ public interface GameWorld {
 	void pushAction(GameAction gameAction);
 	boolean zombieAttack(Position p, int damage);
 	boolean plantAttack(Position p, int damage);
+	boolean explosionAttack(Position p, int damage);
+	void addPoints(int points);
 }

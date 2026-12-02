@@ -40,7 +40,7 @@ class GameObjectContainerTest {
     void emptyContainer_hasNothingAnywhere() {
         assertTrue(container.isPositionEmpty(new Position(0, 0)));
         assertEquals("", container.positionToString(new Position(0, 0)));
-        //assertNull(container.gameItemInPosition(new Position(0, 0)));
+        assertNull(container.gameItemInPosition(new Position(0, 0)));
         assertFalse(container.anyInColumn(-1));
     }
 
@@ -49,7 +49,7 @@ class GameObjectContainerTest {
         container.add(new WallNut(new Position(1, 2), world));
         assertFalse(container.isPositionEmpty(new Position(1, 2)));
         assertTrue(container.isPositionEmpty(new Position(2, 1)));
-        //assertNotNull(container.gameItemInPosition(new Position(1, 2)));
+        assertNotNull(container.gameItemInPosition(new Position(1, 2)));
     }
 
     @Test

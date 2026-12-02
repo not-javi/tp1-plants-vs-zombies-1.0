@@ -25,15 +25,15 @@ public class WallNut extends Plant {
 	}
 
 	@Override
-	public String getDescription() {
-		return Messages.WALL_NUT_DESCRIPTION.formatted(COST, DAMAGE, MAX_LIFE);
-	}
-
-	@Override
 	public String getSymbol() {
 		return Messages.WALL_NUT_SYMBOL;
 	}
 
+	@Override
+	public String getNameShortcut() {
+		return Messages.WALL_NUT_NAME_SHORTCUT;
+	}
+	
 	@Override
 	public Plant copy(Position pos, GameWorld game) {
 		return new WallNut(pos, game);

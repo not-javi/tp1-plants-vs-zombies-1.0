@@ -45,12 +45,19 @@ public class GameObjectContainer {
 		return icon.toString();
 	}
 
+	/*
+	 * A for-each loop would cause a ConcurrentModificationException due to
+	 * sunflowers adding new objects to the container mid-loop with this method suns
+	 * are added at the end of the container, updating the same loop they're created
+	 */
 	public void update() {
 		for (int i = 0; i < gameObjects.size(); i++) {
 			gameObjects.get(i).update();
 		}
 	}
 
+	// The for-each loop works thanks to the return, if it's removed the method will
+	// throw a ConcurrentModificationException
 	public boolean removeDead() {
 		for (GameObject obj : gameObjects) {
 			if (!obj.isAlive()) {
@@ -87,7 +94,7 @@ public class GameObjectContainer {
 		}
 		return false;
 	}
-	
+
 	public boolean zombieAttack(Position pos, int damage) {
 		for (GameObject obj : gameObjects) {
 			if (obj.isInPosition(pos) && obj.receiveZombieAttack(damage))
@@ -95,4 +102,21 @@ public class GameObjectContainer {
 		}
 		return false;
 	}
+
+	public boolean explosionAttack(Position pos, int damage) {
+		for (GameObject obj : gameObjects) {
+			if (obj.isInPosition(pos) && obj.receiveExplosionAttack(damage))
+				return true;
+		}
+		return false;
+	}
+
+	public GameObject gameItemInPosition(Position pos) {
+		for (GameObject obj : gameObjects) {
+			if (obj.isInPosition(pos))
+				return obj;
+		}
+		return null;
+	}
+
 }

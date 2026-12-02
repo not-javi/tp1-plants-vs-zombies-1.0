@@ -7,6 +7,7 @@ import pvz.logic.gameobjects.Plant;
 import pvz.logic.gameobjects.Zombie;
 import pvz.logic.factories.PlantFactory;
 import pvz.logic.factories.ZombieFactory;
+import test.FakeGameWorld;
 import utils.Position;
 
 import java.util.List;

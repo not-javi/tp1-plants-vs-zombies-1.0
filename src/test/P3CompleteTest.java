@@ -2,10 +2,10 @@ package test;
 
 import org.junit.jupiter.api.Test;
 
-public class P2CompleteTest extends CompleteTest {
+public class P3CompleteTest extends CompleteTest {
 
-  public P2CompleteTest() {
-    super("test/resources");
+  public P3CompleteTest() {
+    super("test/resources/p3");
   }
 
   @Test
@@ -36,5 +36,15 @@ public class P2CompleteTest extends CompleteTest {
   @Test
   public void test5() {
     testN(5);
+  }
+
+  @Test
+  public void test6() {
+    testN(6);
+  }
+
+  @Test
+  public void test7() {
+    testN(7);
   }
 }

@@ -2,9 +2,14 @@ package pvz.logic;
 
 import java.util.Random;
 import pvz.control.Level;
+import pvz.control.exception.*;
 import utils.Position;
 import pvz.logic.factories.*;
 import pvz.logic.gameobjects.*;
+import pvz.logic.record.FileRecordsManager;
+import pvz.logic.record.RecordsManager;
+import pvz.view.Messages;
+import java.io.*;
 import java.util.ArrayDeque;
 import java.util.Deque;
 import pvz.logic.actions.GameAction;
@@ -22,20 +27,24 @@ public class Game implements GameModel, GameStatus, GameWorld {
 	private boolean caughtSun;
 	private long seed;
 	private Deque<GameAction> actions;
+	private RecordsManager records = new FileRecordsManager(new File("record.txt"));
 	private int generatedCoins = 0;
 	private int caughtCoins = 0;
+	private int score = 0;
 
 	public static final int INITIAL_COINS = 50;
 
 	public Game(long seed, Level level) {
 		reset(level, seed);
 	}
-	
+
 	public void update() {
 		executePendingActions();
 		zombiesManager.update();
 		sunsManager.update();
 		container.update();
+		// Removing a dead object can push new actions and an action can kill more objects, so it keeps going until there are no
+		// dead objects and no actions left, this way chain explosions end in the same cycle
 		boolean deadRemoved = true;
 		while (deadRemoved || arePendingActionsLeft()) {
 			deadRemoved = this.container.removeDead();
@@ -52,40 +61,55 @@ public class Game implements GameModel, GameStatus, GameWorld {
 		return container.add(item);
 	}
 
-	private boolean addGameObject(String name, Position pos, boolean consumeCoins) {
-		Plant plant = PlantFactory.spawnPlant(name, this, pos);
-		if (plant != null) {
-		    if (!plant.canBeSpawnedAt(pos) || (consumeCoins && sunCoins < plant.getCost())) return false;
-		    if (!addGameObject(plant)) return false;
-		    if (consumeCoins) sunCoins -= plant.getCost();
-		    return true;
-		}
+	public boolean addZombie(String name, Position pos) throws CommandExecuteException {
 		Zombie zombie = ZombieFactory.spawnZombie(name, this, pos);
-		if (zombie != null && zombie.canBeSpawnedAt(pos) && addGameObject(zombie)) {
-		    zombiesManager.zombieAdded();
-		    return true;
-		}
-		return false;
+		if (zombie == null)
+			throw new InvalidGameObjectException(Messages.INVALID_GAME_OBJECT.formatted(name));
+		if (!(isInsideBoard(pos) && isEmpty(pos)))
+			throw new InvalidPositionException(pos);
+		if (!addGameObject(zombie))
+			throw new CommandExecuteException("Custom exception if exam requires unit limits");
+		zombiesManager.zombieAdded();
+		return true;
 	}
-	
-	public boolean addGameObject(String name, Position pos) {
-		return addGameObject(name,pos,true);
+
+	private boolean addPlant(String name, Position pos, boolean consumeCoins) throws CommandExecuteException {
+		Plant plant = PlantFactory.spawnPlant(name, this, pos);
+		if (plant == null)
+			throw new InvalidGameObjectException(Messages.INVALID_GAME_OBJECT.formatted(name));
+		if (!plant.canBeSpawnedAt(pos))
+			throw new InvalidPositionException(pos);
+		if (consumeCoins && sunCoins < plant.getCost())
+			throw new NotEnoughSuncoinsException(Messages.NOT_ENOUGH_COINS);
+		if (!addGameObject(plant))
+			throw new CommandExecuteException("Custom exception if exam requires unit limits");
+		if (consumeCoins)
+			sunCoins -= plant.getCost();
+		return true;
 	}
-	
-	public boolean addGameObjectForFree(String name, Position pos) {
-		return addGameObject(name,pos,false);
+
+	public boolean addPlant(String name, Position pos) throws CommandExecuteException {
+		return addPlant(name, pos, true);
+	}
+
+	public boolean addPlantForFree(String name, Position pos) throws CommandExecuteException {
+		return addPlant(name, pos, false);
 	}
 
 	public boolean zombieAttack(Position pos, int damage) {
 		return container.zombieAttack(pos, damage);
 	}
-	
+
 	public boolean plantAttack(Position pos, int damage) {
 		return container.plantAttack(pos, damage);
 	}
 	
+	public boolean explosionAttack(Position pos, int damage) {
+		return container.explosionAttack(pos, damage);
+	}
+
 	public void generateSun() {
-		addGameObject(new Sun(randomPosition(),this ));
+		addGameObject(new Sun(randomPosition(), this));
 		generatedCoins += 1;
 	}
 
@@ -107,6 +131,7 @@ public class Game implements GameModel, GameStatus, GameWorld {
 		this.generatedCoins = 0;
 		this.caughtCoins = 0;
 		this.caughtSun = false;
+		this.score = 0;
 		container = new GameObjectContainer();
 		zombiesManager = new ZombiesManager(this, level, rand);
 		sunsManager = new SunsManager(this);
@@ -176,15 +201,18 @@ public class Game implements GameModel, GameStatus, GameWorld {
 		return !this.actions.isEmpty();
 	}
 
-	public boolean catchObject(Position pos) {
-		if (caughtSun) return false;
+	public boolean catchObject(Position pos) throws CommandExecuteException {
+		if (!isInsideBoard(pos))
+			throw new InvalidPositionException(pos);
+		if (caughtSun)
+			throw new AlreadyCatchSuncoinException(Messages.ALREADY_CAUGHT_SUN);
 		int caught = container.catchObject(pos);
-		if (caught > 0) {
-			caughtCoins += caught;
-			caughtSun = true;
-			return true;
-		}
-		return false;
+		if (caught == 0)
+			throw new NotCatchablePositionException(
+					Messages.NO_CATCHABLE_IN_POSITION.formatted(pos.column(), pos.row()));
+		caughtCoins += caught;
+		caughtSun = true;
+		return true;
 	}
 
 	public int getGeneratedCoins() {
@@ -194,20 +222,38 @@ public class Game implements GameModel, GameStatus, GameWorld {
 	public int getCaughtCoins() {
 		return caughtCoins;
 	}
-	
+
 	public boolean isInBoardLimit(Position position) {
-		return position.row() >= 0 && position.row() < NUM_ROWS && position.column() >= -1 && position.column() <= NUM_COLS;
+		return position.row() >= 0 && position.row() < NUM_ROWS && position.column() >= -1
+				&& position.column() <= NUM_COLS;
 	}
 
-	public boolean isValidPosition(Position pos) {
-		return isInsideBoard(pos) && isEmpty(pos);
-	}
-	
-	public boolean isSunAlreadyCaught() {
-		return caughtSun;
-	}
-	
 	public void zombieKilled() {
 		zombiesManager.zombieKilled();
+	}
+	
+	public void addPoints(int points) {
+		score += points;
+	}
+	
+	public int getPoints() {
+		return score;
+	}
+	
+	public void loadRecords() throws RecordException {
+		records.load();
+	}
+
+	public void saveRecord() throws RecordException {
+		if (records.updateRecord(level, score))
+			records.save();
+	}
+	
+	public int getRecord() {
+		return records.getRecord(level);
+	}
+	
+	public String getLevel() {
+		return this.level.name();
 	}
 }
